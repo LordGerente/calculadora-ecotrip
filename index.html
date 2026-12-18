@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calculadora EcoTrip</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="container">
+<header class="card">
+<h1>🌿 Calculadora EcoTrip</h1>
+<p>Simulador de impacto ambiental para viagens: estime a emissão de CO₂, compare meios de transporte e calcule créditos de carbono.</p>
+</header>
+<section class="card">
+<h2>Calcular emissão</h2>
+<form id="form">
+<label>Cidade de origem<input id="origem" list="cidades" placeholder="Ex.: São Paulo" required></label>
+<label>Cidade de destino<input id="destino" list="cidades" placeholder="Ex.: Rio de Janeiro" required></label>
+<datalist id="cidades"></datalist>
+<label class="check"><input type="checkbox" id="manual"> Inserir distância manualmente</label>
+<label>Distância (km)<input id="distancia" type="number" min="0" step="0.1" placeholder="Preenchida automaticamente para rotas conhecidas"></label>
+<fieldset><legend>Meio de transporte</legend>
+<label><input type="radio" name="modo" value="bicicleta"> 🚲 Bicicleta</label>
+<label><input type="radio" name="modo" value="carro" checked> 🚗 Carro</label>
+<label><input type="radio" name="modo" value="onibus"> 🚌 Ônibus</label>
+<label><input type="radio" name="modo" value="caminhao"> 🚚 Caminhão</label>
+</fieldset>
+<button type="submit">Calcular</button>
+<p id="erro" role="alert"></p>
+</form>
+</section>
+<section id="resultado" class="card hidden"></section>
+<section id="comparacao" class="card hidden"></section>
+<section id="creditos" class="card hidden"></section>
+<footer>Feito para o projeto Calculadora EcoTrip da DIO · CI&amp;T - Do Prompt ao Agente</footer>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
